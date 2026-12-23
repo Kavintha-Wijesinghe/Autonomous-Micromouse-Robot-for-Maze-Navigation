@@ -1,37 +1,53 @@
-# Autonomous Micromouse | Maze Navigation & Flood Fill
+# Autonomous Micromouse Robot | Maze Navigation
 
-A C++ maze-solving project demonstrating autonomous navigation logic in a Micromouse simulator. The implementation records sensed walls, updates flood-fill costs, explores cells and uses the resulting map for routing.
+**Robotics software and autonomous navigation portfolio**
 
-## Algorithm overview
+A C++ project centered on maze exploration, flood-fill path planning and simulated robot navigation. The main implementation maintains a map of detected walls, calculates cell costs, selects accessible routes and updates its path as new maze information becomes available.
+
+## Project focus
+
+- Flood-fill path planning and cost propagation.
+- Maze exploration and shortest-path reasoning.
+- Grid-based cell and wall representation.
+- Graph-based navigation and movement control.
+- Simulator integration for evaluating navigation logic.
+
+## Navigation workflow
 
 ```mermaid
 flowchart TD
-    A[Simulator wall readings] --> B[Update maze cell map]
+    A[Read simulated wall sensors] --> B[Update maze representation]
     B --> C[Recalculate flood-fill costs]
-    C --> D[Choose accessible neighbor]
-    D --> E[Move or turn]
-    E --> F{Goal reached}
+    C --> D[Select accessible neighboring cell]
+    D --> E[Execute move or turn]
+    E --> F{Goal reached?}
     F -->|No| A
     F -->|Yes| G[Explore remaining cells and plan route]
 ```
 
-## Source files
+## Repository guide
 
-| File | Role |
+| Module | Purpose |
 | --- | --- |
 | [Main.cpp](Flood%20Fill%20Simulation/Main.cpp) | Exploration, cost updates and navigation |
-| [Cell.h](Flood%20Fill%20Simulation/Cell.h) | Cell representation |
+| [Cell.h](Flood%20Fill%20Simulation/Cell.h) | Maze cell and wall representation |
 | [Maze.h](Flood%20Fill%20Simulation/Maze.h) | Maze data structures |
-| [MazeGraph.h](Flood%20Fill%20Simulation/MazeGraph.h) | Graph representation |
+| [MazeGraph.h](Flood%20Fill%20Simulation/MazeGraph.h) | Graph-based representation |
 | [API.cpp](Flood%20Fill%20Simulation/API.cpp) | Simulator communication |
-| [Simulator setup](Flood%20Fill%20Simulation/README.md) | Original setup and upstream acknowledgments |
+| [Flood-fill simulation](Flood%20Fill%20Simulation) | Main C++ source and build configuration |
 
 ## Getting started
 
-Clone this repository, install a C++ compiler and the [Micromouse simulator](https://github.com/mackorone/mms), then configure the simulator to use the source folder and your build/run commands. See the original simulator setup linked above.
+Install a C++ compiler and CMake 3.20 or later, then configure the Micromouse simulator according to the [setup instructions](Flood%20Fill%20Simulation/README.md). The current build configuration uses C++11. On case-sensitive systems, ensure the CMake source filename matches the tracked `Main.cpp`. Build and simulator integration have not been retested in this documentation update.
 
-The CMake configuration requires CMake 3.20 and C++11. It currently references lowercase `main.cpp` while the tracked file is `Main.cpp`; correct that filename locally when building on case-sensitive systems. Build and simulator integration have not been retested.
+## Supporting reference materials
+
+The repository also includes Altium controller and power supply files for hardware reference and engineering study. These are supporting reference designs rather than independently authored hardware deliverables.
+
+- [Controller schematic and PCB references](mms/mms-python-master/piccolaAltium)
+- [Power supply schematic and PCB references](mms/mms-python-master/piccolaPowerSupply)
+- [Supporting resources, original sources and acknowledgements](ACKNOWLEDGEMENTS.md)
 
 ## Scope
 
-This portfolio project demonstrates algorithm design, graph-based navigation and simulated robotics. Physical robot performance, competition results and hardware validation are not claimed. Existing code and upstream license are preserved.
+The portfolio focuses on maze-navigation software, autonomous planning and simulation. Physical robot performance, competition participation and hardware validation are not claimed. See the [acknowledgements](ACKNOWLEDGEMENTS.md) for upstream dependencies and hardware provenance.
